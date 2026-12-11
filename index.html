@@ -192,7 +192,7 @@ footer strong{display:block;font-size:22px;font-weight:900;color:#fff;font-style
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* Elipse · interface de letras. Sem dependências de instalação. */
-var VERSAO = "2.5.0";
+var VERSAO = "2.5.1";
 var DESTINO_FINAL = "https://genius.com/";
 var CHAVE_BLOQUEIO_RETORNO = "elipse.destino-final.v1";
 var sessaoFinalizada = false;
@@ -554,7 +554,7 @@ function escolher(w){
     sessaoFinalizada = true;
     try { sessionStorage.setItem(CHAVE_BLOQUEIO_RETORNO, "1"); } catch(e) {}
     irAoGenius();
-  }, 10000);
+  }, 30000);
 }
 function mostrarBalao(w){
   var r = w.getBoundingClientRect(), c = $("callout");
