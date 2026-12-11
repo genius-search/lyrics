@@ -192,7 +192,7 @@ footer strong{display:block;font-size:22px;font-weight:900;color:#fff;font-style
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* Elipse · interface de letras. Sem dependências de instalação. */
-var VERSAO = "2.5.1";
+var VERSAO = "2.5.2";
 var DESTINO_FINAL = "https://genius.com/";
 var CHAVE_BLOQUEIO_RETORNO = "elipse.destino-final.v1";
 var sessaoFinalizada = false;
@@ -202,6 +202,14 @@ function retornoBloqueado(){
 }
 function irAoGenius(){ window.location.replace(DESTINO_FINAL); }
 function impedirRetorno(){ if(retornoBloqueado()){ irAoGenius(); return true; } return false; }
+function tipoNavegacao(){
+  try { var n = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; if(n && n.type) return n.type; } catch(e) {}
+  try { var t = performance.navigation.type; return t === 1 ? "reload" : t === 2 ? "back_forward" : "navigate"; } catch(e) {}
+  return "navigate";
+}
+/* Endereço digitado ou link aberto de novo = sessão nova: libera a página.
+   Só "voltar" e "recarregar" continuam levando ao Genius. */
+if(tipoNavegacao() === "navigate"){ try { sessionStorage.removeItem(CHAVE_BLOQUEIO_RETORNO); } catch(e) {} }
 impedirRetorno();
 window.addEventListener("pageshow", impedirRetorno);
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) impedirRetorno(); });
